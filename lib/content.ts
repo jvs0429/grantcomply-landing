@@ -64,6 +64,17 @@ export type Persona = {
 
 export type Testimonial = { quote: string; name: string; role: string };
 
+/** One way to pay for a tier. First option in a list is the default. */
+export type BillingOption = {
+  key: string;
+  /** Toggle label, e.g. "Annual". */
+  label: string;
+  price: string;
+  cadence: string;
+  /** Short label for this option, e.g. "2 months free". */
+  note: string;
+};
+
 export type PricingTier = {
   plan: string;
   price: string;
@@ -72,6 +83,11 @@ export type PricingTier = {
   features?: string[];
   cta: CTA;
   featured?: boolean;
+  /**
+   * When set, the card offers a billing toggle. The first option is selected
+   * by default, and `price` / `cadence` should match it.
+   */
+  billing?: BillingOption[];
 };
 
 /* ---------------------------------------------------------------- Verticals */
@@ -575,6 +591,22 @@ export const nonprofit = {
       plan: "Premium",
       price: "$999",
       cadence: "/year",
+      billing: [
+        {
+          key: "annual",
+          label: "Annual",
+          price: "$999",
+          cadence: "/year",
+          note: "2 months free",
+        },
+        {
+          key: "monthly",
+          label: "Monthly",
+          price: "$99",
+          cadence: "/month",
+          note: "Cancel anytime",
+        },
+      ],
       description:
         "Team management, advanced reporting, and integration capabilities.",
       cta: { label: "Get Premium", href: "https://app.grantcomply.app/signup" },
@@ -692,7 +724,7 @@ export const pricing = {
       label: "Government",
       tiers: government.pricing,
       crossNote:
-        "Nonprofit pricing starts free, with Premium at $999/year. Toggle above to view.",
+        "Nonprofit pricing starts free, with Premium at $99/month or $999/year. Toggle above to view.",
     },
     {
       key: "nonprofit",
