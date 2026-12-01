@@ -1,4 +1,5 @@
 import { ButtonLink } from "./primitives";
+import { PricingPrice } from "./pricing-price";
 import type { PricingTier } from "@/lib/content";
 
 export function PricingTable({ tiers }: { tiers: PricingTier[] }) {
@@ -25,14 +26,7 @@ export function PricingTable({ tiers }: { tiers: PricingTier[] }) {
           <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
             {tier.plan}
           </p>
-          <div className="mt-4 flex items-baseline gap-1.5">
-            <span className="text-3xl font-semibold tracking-[-1px] text-fg">
-              {tier.price}
-            </span>
-            {tier.cadence && (
-              <span className="text-sm text-faint">{tier.cadence}</span>
-            )}
-          </div>
+          <PricingPrice tier={tier} priceClassName="text-fg" />
           <p className="mt-4 border-b border-line pb-5 text-sm leading-relaxed text-muted">
             {tier.description}
           </p>

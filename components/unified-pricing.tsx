@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import type { PricingTier, PricingSegment } from "@/lib/content";
+import { PricingPrice } from "./pricing-price";
 
 /* CTA styled by role: featured = solid blue, Contact Sales = teal outline
    (opens the on-page contact form with the plan prefilled), others = blue outline.
@@ -58,14 +59,7 @@ function PricingCard({ tier }: { tier: PricingTier }) {
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">
         {tier.plan}
       </p>
-      <div className="mt-4 flex items-baseline gap-1.5">
-        <span className="text-3xl font-semibold tracking-[-1px] text-ink">
-          {tier.price}
-        </span>
-        {tier.cadence && (
-          <span className="text-sm text-faint">{tier.cadence}</span>
-        )}
-      </div>
+      <PricingPrice tier={tier} />
       <p className="mt-4 border-b border-line pb-5 text-sm leading-relaxed text-muted">
         {tier.description}
       </p>
@@ -96,7 +90,7 @@ export function UnifiedPricing({
   const gridCls =
     tiers.length >= 4
       ? "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4"
-      : "mx-auto grid max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2";
+      : "mx-auto grid max-w-3xl grid-cols-1 gap-5 sm:grid-cols-2";
 
   return (
     <section className="bg-bg py-20 md:py-28">
