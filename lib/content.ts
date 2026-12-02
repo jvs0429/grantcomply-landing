@@ -116,7 +116,7 @@ export const VERTICALS: Vertical[] = [
     icon: "🏥",
     title: "Healthcare",
     tagline: "Hospital funding at scale",
-    statusLabel: "Coming Q4 2026",
+    statusLabel: "Coming soon",
     status: "coming",
     href: "/healthcare",
   },
@@ -134,7 +134,7 @@ export const VERTICALS: Vertical[] = [
     icon: "🚒",
     title: "Public Safety",
     tagline: "Equipment, training, operations",
-    statusLabel: "Coming Q4 2026",
+    statusLabel: "Early access",
     status: "coming",
     href: "/public-safety",
   },
@@ -320,8 +320,8 @@ export const landing = {
     columns: [
       { heading: "Now", items: ["Government", "Nonprofit"], done: true },
       {
-        heading: "Next (2026)",
-        items: ["Healthcare", "Public Safety"],
+        heading: "Next",
+        items: ["Public Safety (early access)", "Healthcare"],
         done: false,
       },
       {
@@ -370,7 +370,7 @@ export const government = {
     {
       kicker: "Discover",
       title: "See everything that fits.",
-      body: "Unified view of available opportunities across federal, state, and local sources. Intelligent assessment tells you what fits your jurisdiction and priorities. You focus on what matters.",
+      body: "Unified view of available opportunities across federal and state sources. Intelligent assessment tells you what fits your jurisdiction and priorities. You focus on what matters.",
     },
     {
       kicker: "Apply",
@@ -557,7 +557,7 @@ export const nonprofit = {
   ],
   roadmapCallout: {
     badge: "Expanding Funder Visibility",
-    body: "We're continuously expanding the universe of funding sources visible to nonprofits. Enhanced private foundation matching coming Q3 2026.",
+    body: "Funder matching is grounded in documented giving from IRS 990-PF filings — more than 8,000 Texas private foundations today. National coverage is next on the roadmap.",
   },
   screenshots: [
     {
@@ -579,11 +579,11 @@ export const nonprofit = {
   ] as Screenshot[],
   pricing: [
     {
-      plan: "Free",
-      price: "$0",
-      cadence: "early access",
+      plan: "Trial",
+      price: "Free",
+      cadence: "30 days",
       description:
-        "Full feature access for nonprofit teams getting started. Upgrade to Premium anytime.",
+        "Full access for your whole team for 30 days. No credit card required. Upgrade to Premium anytime.",
       featured: true,
       cta: { label: "Start Free", href: "https://app.grantcomply.app/signup" },
     },
@@ -608,7 +608,7 @@ export const nonprofit = {
         },
       ],
       description:
-        "Team management, advanced reporting, and integration capabilities.",
+        "Keeps your team's full access after the trial — funder discovery, proposals, funder CRM, reports, and members.",
       cta: { label: "Get Premium", href: "https://app.grantcomply.app/signup" },
     },
   ] as PricingTier[],
@@ -646,7 +646,7 @@ export const healthcare = {
       "One platform for all of it. Discovery tuned to healthcare priorities and restrictions. Eligibility assessment aware of healthcare-specific compliance rules. Post-award workspace tracks multi-year grants, clinical milestones, compliance deadlines, and outcome reporting. Your teams focus on patients; the platform handles the funding.",
   },
   access: {
-    live: "Q4 2026",
+    live: "In development",
     cohort: "Early access cohort of 10 health systems",
     benefits: [
       "Shape the product with your real-world feedback",
@@ -681,11 +681,11 @@ export const publicSafety = {
     headline: "Equipment and operations funded right.",
     subheading:
       "Fire departments, police departments, and public safety agencies pursue federal, state, and local funding for equipment, training, and operations. Coordination is scattered. Readiness is reactive.",
-    body: "Coming Q4 2026. Early access for 25 public safety agencies.",
+    body: "Early access is open now: fire and police grant discovery is live for GrantComply government customers. Dedicated department onboarding is coming soon. Early access for 25 public safety agencies.",
     ctas: [CTA_CONTACT] as CTA[],
   },
   cohort: "Early access for 25 public safety agencies",
-  live: "Q4 2026",
+  live: "Early access now",
 };
 
 export const smallBusiness = {
@@ -712,7 +712,7 @@ export type PricingSegment = {
 
 export const pricing = {
   heading: "Transparent Pricing",
-  sub: "Start free or with a 30-day trial. No credit card required.",
+  sub: "Start with a free 30-day trial. No credit card required.",
   // Consulting-cost anchor: frame the price against what they pay consultants today.
   anchor: {
     heading: "Pricing that pays for itself",
@@ -724,7 +724,7 @@ export const pricing = {
       label: "Government",
       tiers: government.pricing,
       crossNote:
-        "Nonprofit pricing starts free, with Premium at $99/month or $999/year. Toggle above to view.",
+        "Nonprofit pricing starts with a free 30-day trial, then Premium at $99/month or $999/year. Toggle above to view.",
     },
     {
       key: "nonprofit",

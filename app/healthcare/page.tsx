@@ -12,7 +12,7 @@ export default function HealthcarePage() {
   return (
     <>
       <Hero
-        eyebrow="Healthcare · Coming Q4 2026"
+        eyebrow="Healthcare · Coming soon"
         headline={healthcare.hero.headline}
         subheading={healthcare.hero.subheading}
         body={healthcare.hero.body}
@@ -64,7 +64,7 @@ export default function HealthcarePage() {
           <div className="mb-8 flex flex-wrap justify-center gap-4">
             <div className="rounded-[4px] border border-line bg-bg px-6 py-4 text-center">
               <p className="text-xs uppercase tracking-wider text-faint">
-                Live
+                Status
               </p>
               <p className="mt-1 text-lg font-semibold text-fg">
                 {healthcare.access.live}
