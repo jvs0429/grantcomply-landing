@@ -58,7 +58,7 @@ export const pageMeta: Record<string, PageMeta> = {
   healthcare: {
     title: "Hospital funding at scale",
     description:
-      "One platform for discovery, application, and compliance across federal, state, foundation, and local funding for health systems. Coming Q4 2026.",
+      "One platform for discovery, application, and compliance across federal, state, foundation, and local funding for health systems. Coming soon.",
     path: "/healthcare",
   },
   education: {
@@ -70,7 +70,7 @@ export const pageMeta: Record<string, PageMeta> = {
   "public-safety": {
     title: "Public safety funding, ready when you are",
     description:
-      "Federal, state, and local funding for equipment, training, and operations—coordinated in one place. Coming Q4 2026. Early access for 25 agencies.",
+      "Federal, state, and local funding for equipment, training, and operations—coordinated in one place. Early access now for GrantComply government customers.",
     path: "/public-safety",
   },
   "small-business": {
@@ -82,7 +82,7 @@ export const pageMeta: Record<string, PageMeta> = {
   pricing: {
     title: "Transparent pricing",
     description:
-      "Start free or with a 30-day trial. Transparent pricing across every GrantComply vertical. No credit card required.",
+      "Start with a free 30-day trial. Transparent pricing across every GrantComply vertical. No credit card required.",
     path: "/pricing",
   },
   about: {

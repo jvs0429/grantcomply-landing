@@ -63,7 +63,7 @@ export default function NonprofitPage() {
       </Section>
 
       <Section id="pricing">
-        <SectionHeading label="Pricing" title="Free to start" />
+        <SectionHeading label="Pricing" title="Free for 30 days" />
         <div className="mx-auto max-w-3xl">
           <PricingTable tiers={nonprofit.pricing} />
         </div>
