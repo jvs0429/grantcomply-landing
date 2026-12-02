@@ -141,7 +141,7 @@ Rows marked **fixed** were changed in this pass; the "before → after" list is 
 11. Pricing hero/metadata: "Start free or with a 30-day trial." → "Start with a free 30-day trial."
 12. Pricing cross note: "Nonprofit pricing starts free, with Premium at $99/month or $999/year." → "Nonprofit pricing starts with a free 30-day trial, then Premium at $99/month or $999/year."
 
-No prices or tier names were changed. No testimonials, customers or case studies were added or removed. The Leadsy tag and Vercel Analytics were not touched.
+No prices were changed. One tier label changed to match the product: the nonprofit entry tier reads "Trial" instead of "Free" (the app grants a 30-day trial, not a free plan). No testimonials, customers or case studies were added or removed. The Leadsy tag and Vercel Analytics were not touched.
 
 ## Technical audit (2026-12-02)
 
