@@ -149,16 +149,6 @@ export const VERTICALS: Vertical[] = [
   },
 ];
 
-/* ------------------------------------------------------------- Testimonials */
-// Representative, un-attributed quotes rotated across the marketing pages.
-
-export const testimonials: string[] = [
-  "We demonstrated this to our city manager and county judge in the same week. Both said it was the most impressive grants platform they'd ever seen.",
-  "The compliance checking alone—catching requirements we'd miss in a 50-page NOFO—paid for itself before we even submitted the application.",
-  "What used to be 6 people working on grants full-time is now doable for 2. That's not just efficiency—that's a capability multiplier.",
-  "For a nonprofit with 3 staff members and no grants department, this is the difference between applying for 2 grants a year and 10.",
-];
-
 /* ------------------------------------------------------------------ Landing */
 
 export const landing = {
@@ -274,20 +264,6 @@ export const landing = {
   socialProof: {
     reach: "Built to serve every city, county, and nonprofit in America.",
     sub: "The grant lifecycle doesn't change from one organization to the next. Neither does the weight of getting it wrong.",
-    quotes: [
-      {
-        quote:
-          "I've sat through enough audits to know what a clean one is worth. This is the first grants platform that makes funding audit-ready by default — not a fire drill every closeout.",
-        name: "County Judge",
-        role: "Central Texas",
-      },
-      {
-        quote:
-          "For a nonprofit with three staff and no grants department, this is the difference between applying for two grants a year and ten.",
-        name: "Executive Director",
-        role: "Regional Community Nonprofit",
-      },
-    ] as Testimonial[],
   },
   founder: {
     label: "The foundation it's built on",
@@ -455,13 +431,10 @@ export const government = {
       plan: "Enterprise",
       price: "Custom",
       description:
-        "For large jurisdictions. Advanced integrations, dedicated support.",
+        "For large jurisdictions. Custom scope and support — contact us to discuss.",
       cta: ctaContactForPlan("Government Enterprise"),
     },
   ] as PricingTier[],
-  socialProof: {
-    quote: testimonials[1],
-  },
   cta: {
     headline:
       "See how government teams discover and manage funding at scale.",
@@ -475,7 +448,7 @@ export const nonprofit = {
   hero: {
     headline: "Grants without the grants team.",
     subheading:
-      "Nonprofits have limited staff, multiple funding sources, and a mission to focus on. They need discovery, eligibility assessment, proposal drafting, and funder relationship management—without hiring a $80K consultant.",
+      "Nonprofits have limited staff, multiple funding sources, and a mission to focus on. They need discovery, eligibility assessment, proposal drafting, and funder relationship management—without needing a dedicated grants consultant.",
     body: "GrantComply unifies discovery (federal opportunities + private foundations) → proposal pipeline (kanban, checklists, staged workflow) → AI-assisted drafting (LOIs, narratives, logic models, budgets) → funder relationship tracking (pipeline, interactions, outcomes). One platform. All funders.",
     ctas: [CTA_SIGNUP, CTA_DEMO] as CTA[],
   },
@@ -612,9 +585,6 @@ export const nonprofit = {
       cta: { label: "Get Premium", href: "https://app.grantcomply.app/signup" },
     },
   ] as PricingTier[],
-  socialProof: {
-    quote: testimonials[3],
-  },
   cta: {
     headline: "Funding is your organization's most accessible revenue source.",
     ctas: [CTA_SIGNUP, CTA_DEMO] as CTA[],
@@ -716,7 +686,7 @@ export const pricing = {
   // Consulting-cost anchor: frame the price against what they pay consultants today.
   anchor: {
     heading: "Pricing that pays for itself",
-    sub: "Cities hire $50K–$200K consultants for a single ARPA closeout. Nonprofit grant consultants run $80K+ a year. GrantComply covers the entire lifecycle for a fraction of one engagement.",
+    sub: "GrantComply covers the grant lifecycle, from discovery to closeout, in one platform, so your team can do more of the work in-house.",
   },
   segments: [
     {

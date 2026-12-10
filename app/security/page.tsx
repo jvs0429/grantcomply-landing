@@ -8,12 +8,12 @@ const pillars = [
   {
     icon: "🔒",
     title: "Complete data isolation",
-    body: "Your organization's data is never visible to any other organization — ever.",
+    body: "Your organization's data is separated from other organizations by row-level security in the database.",
   },
   {
     icon: "🏦",
-    title: "Bank-grade encryption",
-    body: "AES-256 encryption at rest. TLS 1.3 in transit. Industry-standard protection.",
+    title: "Encryption",
+    body: "Connections are encrypted in transit over HTTPS/TLS. Stored data is encrypted at rest by our database host, Supabase.",
   },
   {
     icon: "☁️",
@@ -28,10 +28,10 @@ const pillars = [
 ];
 
 const isolationPoints = [
-  "Organization A can never see Organization B's data — not grants, not projects, not documents, not anything",
-  "Even GrantComply staff cannot access your data without explicit audit logging",
-  "Data isolation is enforced by the database itself — not just application logic",
-  "There is no configuration error or bug that could expose your data to another organization",
+  "Database access rules are designed so that Organization A cannot read Organization B's grants, projects or documents",
+  "Tenant data is stored in shared database tables; each row is tagged to its organization and database policies restrict every query to the signed-in user's own organization",
+  "Isolation is enforced by the database itself, not only by application logic",
+  "We run ongoing security reviews and fix findings as they are identified. No system is free of risk, so tell us right away if you see anything that looks wrong",
 ];
 
 export default function SecurityPage() {
@@ -43,7 +43,7 @@ export default function SecurityPage() {
             Security &amp; Privacy
           </p>
           <h1 className="font-serif text-4xl tracking-[-0.5px] text-fg md:text-5xl">
-            Your data is protected. Full stop.
+            How we protect your data
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             GrantComply was built for organizations handling sensitive funding
@@ -74,10 +74,8 @@ export default function SecurityPage() {
         <SectionHeading title="Data isolation — how it works" />
         <div className="mx-auto max-w-3xl">
           <p className="text-[15px] leading-relaxed text-muted">
-            Every organization in GrantComply operates in a completely isolated
-            data environment enforced at the database level using Row Level
-            Security (RLS) — the same technology used by financial institutions
-            to separate customer accounts. This means:
+            Organization data in GrantComply is separated at the database level
+            using Row Level Security (RLS). In practice:
           </p>
           <ul className="mt-6 flex flex-col gap-3">
             {isolationPoints.map((point) => (
@@ -93,10 +91,10 @@ export default function SecurityPage() {
             ))}
           </ul>
           <div className="mt-8 rounded-[4px] border border-accent/40 bg-accent/5 p-6 text-[15px] leading-relaxed text-muted">
-            <span aria-hidden>💡</span> Think of it like separate safe deposit
-            boxes at a bank. The bank operates the vault, but only you hold the
-            key to your box. We operate the platform, but only your organization
-            can access your data.
+            <span aria-hidden>💡</span> Database policies restrict what each
+            signed-in user can read and write to their own organization.
+            GrantComply operates the platform, and some internal operations
+            and scheduled jobs run with elevated database access.
           </div>
         </div>
       </Section>

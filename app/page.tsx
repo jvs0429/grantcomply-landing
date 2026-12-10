@@ -66,7 +66,6 @@ export default function HomePage() {
         <SocialProof
           reach={socialProof.reach}
           sub={socialProof.sub}
-          quotes={socialProof.quotes}
         />
       </Section>
 

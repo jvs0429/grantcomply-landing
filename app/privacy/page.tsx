@@ -71,7 +71,7 @@ export default function PrivacyPage() {
             "Stripe — payment processing",
             "Resend — transactional email delivery",
             "Vercel — application hosting",
-            "PostHog — anonymous product analytics. No personally identifiable information is shared beyond anonymous session identifiers.",
+            "PostHog — product analytics on how the application is used. Usage events may be associated with a user or organization account identifier.",
           ]}
         />
         <P>
