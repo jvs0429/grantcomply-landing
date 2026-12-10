@@ -6,7 +6,6 @@ import { StepsSection } from "@/components/steps-section";
 import { CapabilitiesChecklist } from "@/components/capabilities-checklist";
 import { ScreenshotCarousel } from "@/components/screenshot-carousel";
 import { PricingTable } from "@/components/pricing-table";
-import { SocialProof } from "@/components/social-proof";
 import { CtaSection } from "@/components/cta-section";
 import { ContactSalesForm } from "@/components/contact-sales-form";
 import { buildMetadata, pageMeta } from "@/lib/metadata";
@@ -60,10 +59,6 @@ export default function GovernmentPage() {
       </Section>
 
       <Section>
-        <SocialProof quote={government.socialProof.quote} />
-      </Section>
-
-      <Section alt>
         <ContactSalesForm
           orgType="Government"
           heading="Talk to sales"
