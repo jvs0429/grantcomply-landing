@@ -4,6 +4,26 @@ import { Suspense, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 const CALENDLY_URL = "https://calendly.com/jonathanvstuart/30min";
+const CONTACT_EMAIL = "hello@grantcomply.app";
+
+const linkClass = "text-accent underline underline-offset-2 transition-colors duration-200 hover:text-accent-hover";
+
+/** Ways to reach us that do not depend on the form being delivered. */
+function ContactAlternatives() {
+  return (
+    <>
+      Email{" "}
+      <a href={`mailto:${CONTACT_EMAIL}`} className={linkClass}>
+        {CONTACT_EMAIL}
+      </a>{" "}
+      or{" "}
+      <a href={CALENDLY_URL} className={linkClass}>
+        book a walkthrough
+      </a>
+      .
+    </>
+  );
+}
 
 export const ORG_TYPES = [
   "Government",
@@ -15,6 +35,8 @@ export const ORG_TYPES = [
 ] as const;
 
 type State = "idle" | "submitting" | "success" | "error";
+
+const NOT_SENT = "Your message was not sent. Please try again later.";
 
 const inputClass =
   "rounded-[4px] border border-line bg-bg px-4 py-3 text-fg outline-none transition-colors duration-200 placeholder:text-faint focus:border-accent";
@@ -65,9 +87,13 @@ function ContactSalesFormInner({
           sourcePage: pathname,
         }),
       });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || "Request failed");
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+      // Only an explicit { ok: true } counts as sent; anything else is an error.
+      if (!res.ok || data.ok !== true) {
+        throw new Error(data.error || NOT_SENT);
       }
       setState("success");
       // Hand the qualified lead straight to scheduling.
@@ -75,9 +101,8 @@ function ContactSalesFormInner({
         window.location.href = CALENDLY_URL;
       }, 1500);
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Something went wrong. Please try again.",
-      );
+      // Network failures surface as TypeError with browser-specific text.
+      setErrorMsg(err instanceof Error && !(err instanceof TypeError) ? err.message : NOT_SENT);
       setState("error");
     }
   }
@@ -198,7 +223,9 @@ function ContactSalesFormInner({
           </button>
 
           {state === "error" && (
-            <p className="text-center text-sm text-red-400">{errorMsg}</p>
+            <p role="alert" className="text-center text-sm text-red-700">
+              {errorMsg} <ContactAlternatives />
+            </p>
           )}
         </form>
       )}
@@ -213,13 +240,19 @@ export function ContactSalesForm(props: {
   sub?: string;
 }) {
   // useSearchParams() requires a Suspense boundary in statically rendered pages.
+  // The alternatives sit outside Suspense so they are in the static HTML.
   return (
-    <Suspense
-      fallback={
-        <div className="mx-auto h-[420px] max-w-xl rounded-[4px] border border-line bg-surface" />
-      }
-    >
-      <ContactSalesFormInner {...props} />
-    </Suspense>
+    <>
+      <Suspense
+        fallback={
+          <div className="mx-auto h-[420px] max-w-xl rounded-[4px] border border-line bg-surface" />
+        }
+      >
+        <ContactSalesFormInner {...props} />
+      </Suspense>
+      <p className="mx-auto mt-4 max-w-xl text-center text-sm text-muted">
+        Prefer not to use the form? <ContactAlternatives />
+      </p>
+    </>
   );
 }

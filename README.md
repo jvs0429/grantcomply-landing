@@ -21,6 +21,16 @@ npm run build    # production build
 npm start        # serve the production build
 ```
 
+## Contact Sales form
+
+`/api/contact-sales` needs `RESEND_API_KEY`, `CONTACT_TO` and `RESEND_FROM`
+(see `.env.example`). With any of them missing, or if Resend rejects the send,
+it returns an error and the form says the message was not sent; nothing
+falls back to another mailbox or sender. Failures are logged by error name and
+status only, never the inquiry.
+
+Synthetic check (local Resend stub, no network): `npm run build && node scripts/verify-contact-sales.mjs`.
+
 ## Structure
 
 ```
