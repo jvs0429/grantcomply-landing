@@ -4,8 +4,12 @@
 //
 // Starts `next start` against a local stub of the Resend API (RESEND_BASE_URL),
 // so nothing leaves the machine. Exits non-zero on the first failed check.
+// Also checks that every page with the form offers email and booking
+// alternatives, including in the error state (needs a Playwright Chromium).
 import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
+import { chromium } from "playwright";
 
 const PORT = 3917;
 const MARKER = "SYNTHMARKER7f3";
@@ -21,6 +25,24 @@ const INQUIRY = {
   plan: "Enterprise",
   sourcePage: "/pricing",
 };
+
+// Every page that renders <ContactSalesForm />.
+const FORM_PAGES = [
+  "/pricing",
+  "/pricing?plan=Enterprise",
+  "/government",
+  "/nonprofit",
+  "/healthcare",
+  "/education",
+  "/public-safety",
+  "/small-business",
+];
+const MAILTO = 'href="mailto:hello@grantcomply.app"';
+// The booking link is CTA_DEMO's href, read from the source rather than copied.
+const BOOKING_URL = readFileSync("lib/content.ts", "utf8").match(
+  /CTA_DEMO: CTA = \{[^}]*href: "([^"]+)"/,
+)[1];
+const BOOKING = `href="${BOOKING_URL}"`;
 
 let stubMode = "ok";
 const stubRequests = [];
@@ -93,6 +115,31 @@ await withServer({}, async (logs) => {
   check("no config: logs name all three vars",
     /missing RESEND_API_KEY, CONTACT_TO, RESEND_FROM/.test(logs()));
   check("no config: logs carry no inquiry data", !logs().includes(MARKER));
+
+  for (const page of FORM_PAGES) {
+    const html = await (await fetch(`http://127.0.0.1:${PORT}${page}`)).text();
+    const alt = html.match(/Prefer not to use the form\?[\s\S]*?<\/p>/)?.[0] ?? "";
+    check(`${page}: static HTML offers email and booking link`,
+      alt.includes(MAILTO) && alt.includes(BOOKING));
+  }
+
+  const browser = await chromium.launch();
+  try {
+    const tab = await browser.newPage();
+    await tab.goto(`http://127.0.0.1:${PORT}/government#contact-sales`);
+    await tab.fill('#contact-sales input[type="email"]', REPLY);
+    await tab.fill('#contact-sales input[type="text"]', `${MARKER} Name`);
+    await tab.click('button[type="submit"]');
+    const alert = tab.locator('#contact-sales [role="alert"]');
+    await alert.waitFor({ timeout: 10000 });
+    const errorHtml = await alert.innerHTML();
+    check("error state: says not sent, offers email and booking link",
+      errorHtml.includes("Your message was not sent") &&
+        errorHtml.includes(MAILTO) && errorHtml.includes(BOOKING) &&
+        !(await tab.content()).includes("Thanks!"));
+  } finally {
+    await browser.close();
+  }
 });
 
 const { CONTACT_TO: _omitTo, ...noTo } = CONFIGURED;
