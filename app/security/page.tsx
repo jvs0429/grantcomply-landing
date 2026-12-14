@@ -7,31 +7,31 @@ export const metadata: Metadata = buildMetadata(pageMeta.security);
 const pillars = [
   {
     icon: "🔒",
-    title: "Complete data isolation",
-    body: "Your organization's data is never visible to any other organization — ever.",
+    title: "Data separation",
+    body: "Database access rules (row-level security) are designed so that your organization's data is separated from other organizations' data.",
   },
   {
     icon: "🏦",
-    title: "Bank-grade encryption",
-    body: "AES-256 encryption at rest. TLS 1.3 in transit. Industry-standard protection.",
+    title: "Encryption",
+    body: "Connections are encrypted in transit over HTTPS/TLS. Stored data is encrypted at rest by our database host, Supabase.",
   },
   {
     icon: "☁️",
-    title: "SOC 2 infrastructure",
-    body: "Hosted on AWS via Supabase — SOC 2 Type 2 certified cloud infrastructure.",
+    title: "Hosting",
+    body: "Our database host, Supabase, runs on AWS and holds a SOC 2 Type 2 report. That is Supabase's certification, not an audit of GrantComply itself.",
   },
   {
     icon: "✅",
     title: "Verified access",
-    body: "Organization email domains verified. All other accounts manually reviewed.",
+    body: "A government workspace claim from an official government email is approved automatically only when no one else has joined that jurisdiction; other government claims are reviewed by our team. Nonprofit organizations sign up self-serve.",
   },
 ];
 
 const isolationPoints = [
-  "Organization A can never see Organization B's data — not grants, not projects, not documents, not anything",
-  "Even GrantComply staff cannot access your data without explicit audit logging",
-  "Data isolation is enforced by the database itself — not just application logic",
-  "There is no configuration error or bug that could expose your data to another organization",
+  "Database access rules are designed so that Organization A cannot read Organization B's grants, projects or documents",
+  "Tenant data is stored in shared database tables; each row is tagged to its organization, and database policies are designed so that a signed-in user's queries return only their own organization's rows",
+  "Isolation is enforced by the database itself, not only by application logic",
+  "We run ongoing security reviews and fix findings as they are identified. No system is free of risk, so tell us right away if you see anything that looks wrong",
 ];
 
 export default function SecurityPage() {
@@ -43,12 +43,12 @@ export default function SecurityPage() {
             Security &amp; Privacy
           </p>
           <h1 className="font-serif text-4xl tracking-[-0.5px] text-fg md:text-5xl">
-            Your data is protected. Full stop.
+            How we protect your data
           </h1>
           <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-muted">
             GrantComply was built for organizations handling sensitive funding
             data — which means security and data isolation aren&apos;t
-            afterthoughts. Here&apos;s exactly how we protect your information.
+            afterthoughts. Here&apos;s how we protect your information.
           </p>
         </div>
       </section>
@@ -74,10 +74,8 @@ export default function SecurityPage() {
         <SectionHeading title="Data isolation — how it works" />
         <div className="mx-auto max-w-3xl">
           <p className="text-[15px] leading-relaxed text-muted">
-            Every organization in GrantComply operates in a completely isolated
-            data environment enforced at the database level using Row Level
-            Security (RLS) — the same technology used by financial institutions
-            to separate customer accounts. This means:
+            Organization data in GrantComply is separated at the database level
+            using Row Level Security (RLS). In practice:
           </p>
           <ul className="mt-6 flex flex-col gap-3">
             {isolationPoints.map((point) => (
@@ -93,10 +91,11 @@ export default function SecurityPage() {
             ))}
           </ul>
           <div className="mt-8 rounded-[4px] border border-accent/40 bg-accent/5 p-6 text-[15px] leading-relaxed text-muted">
-            <span aria-hidden>💡</span> Think of it like separate safe deposit
-            boxes at a bank. The bank operates the vault, but only you hold the
-            key to your box. We operate the platform, but only your organization
-            can access your data.
+            <span aria-hidden>💡</span> Database policies are designed so that
+            each signed-in user can read and write only their own
+            organization&apos;s data.
+            GrantComply operates the platform, and some internal operations
+            and scheduled jobs run with elevated database access.
           </div>
         </div>
       </Section>

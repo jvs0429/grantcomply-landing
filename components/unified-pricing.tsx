@@ -53,7 +53,7 @@ function PricingCard({ tier }: { tier: PricingTier }) {
     >
       {tier.featured && (
         <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-white">
-          Most popular
+          Recommended
         </span>
       )}
       <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">

@@ -40,31 +40,31 @@ export const pageMeta: Record<string, PageMeta> = {
   home: {
     title: "GrantComply — Grants, without the dread.",
     description:
-      "Find, qualify for, and manage grants in one platform. Federal, state, and local funding — discovery to closeout.",
+      "Find, qualify for, and manage grants in one platform, from discovery to closeout, for cities, counties, and nonprofits.",
     path: "/",
   },
   government: {
     title: "Government grants done right",
     description:
-      "Unify discovery, application tracking, post-award workspaces, compliance, and funding intelligence for city grant teams. One workspace. All opportunities.",
+      "Discovery, application tracking, post-award workspaces, and compliance for city and county grant teams, in one workspace.",
     path: "/government",
   },
   nonprofit: {
     title: "Grants without the grants team",
     description:
-      "Discovery, eligibility assessment, AI-assisted proposal drafting, and funder relationship management for nonprofits—without hiring a consultant.",
+      "Discovery, eligibility assessment, AI-assisted proposal drafting, and funder relationship management for small nonprofit teams.",
     path: "/nonprofit",
   },
   healthcare: {
     title: "Hospital funding at scale",
     description:
-      "One platform for discovery, application, and compliance across federal, state, foundation, and local funding for health systems. Coming soon.",
+      "Planned: GrantComply for hospitals and health systems. Join the early-access list.",
     path: "/healthcare",
   },
   education: {
     title: "University funding, unified",
     description:
-      "Unify research, infrastructure, workforce, and community funding across departments. Coming Q1 2027. Early access for 15 universities.",
+      "Unify research, infrastructure, workforce, and community funding across departments. Planned. Early access list open.",
     path: "/education",
   },
   "public-safety": {
@@ -76,19 +76,19 @@ export const pageMeta: Record<string, PageMeta> = {
   "small-business": {
     title: "Growth funding made simple",
     description:
-      "Discover the federal, state, and local funding your business qualifies for. Coming Q1 2027. Early access for 50 small businesses.",
+      "Discover the federal, state, and local funding your business qualifies for. Planned. Early access list open.",
     path: "/small-business",
   },
   pricing: {
     title: "Transparent pricing",
     description:
-      "Start with a free 30-day trial. Transparent pricing across every GrantComply vertical. No credit card required.",
+      "Start with a free 30-day trial. Published pricing for government and nonprofit plans. No credit card required.",
     path: "/pricing",
   },
   about: {
     title: "About",
     description:
-      "GrantComply is one platform, one engine, applied across organization types—built to make the grant lifecycle work the same everywhere.",
+      "Why Jonathan Stuart built GrantComply, grant software for cities, counties, and nonprofits.",
     path: "/about",
   },
   blog: {

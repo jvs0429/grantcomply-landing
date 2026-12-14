@@ -51,8 +51,6 @@ export type ProblemGridCard = { icon: string; kicker: string; body: string };
 
 export type Step = { kicker: string; title: string; body: string };
 
-export type Stat = { figure: string; label: string; check?: boolean };
-
 export type Persona = {
   icon: string;
   audience: string;
@@ -61,8 +59,6 @@ export type Persona = {
   relief: string;
   cta: CTA;
 };
-
-export type Testimonial = { quote: string; name: string; role: string };
 
 /** One way to pay for a tier. First option in a list is the default. */
 export type BillingOption = {
@@ -98,7 +94,7 @@ export const VERTICALS: Vertical[] = [
     icon: "🏛️",
     title: "Government",
     tagline: "Compliance without spreadsheets",
-    statusLabel: "Live & Proven",
+    statusLabel: "Live",
     status: "live",
     href: "/government",
   },
@@ -107,7 +103,7 @@ export const VERTICALS: Vertical[] = [
     icon: "🤝",
     title: "Nonprofit",
     tagline: "Grants without a grants team",
-    statusLabel: "Live & Proven",
+    statusLabel: "Live",
     status: "live",
     href: "/nonprofit",
   },
@@ -116,7 +112,7 @@ export const VERTICALS: Vertical[] = [
     icon: "🏥",
     title: "Healthcare",
     tagline: "Hospital funding at scale",
-    statusLabel: "Coming soon",
+    statusLabel: "Planned",
     status: "coming",
     href: "/healthcare",
   },
@@ -125,7 +121,7 @@ export const VERTICALS: Vertical[] = [
     icon: "🎓",
     title: "Education",
     tagline: "University funding, unified",
-    statusLabel: "Coming Q1 2027",
+    statusLabel: "Planned",
     status: "coming",
     href: "/education",
   },
@@ -143,20 +139,10 @@ export const VERTICALS: Vertical[] = [
     icon: "💼",
     title: "Small Business",
     tagline: "Growth funding made simple",
-    statusLabel: "Coming Q1 2027",
+    statusLabel: "Planned",
     status: "coming",
     href: "/small-business",
   },
-];
-
-/* ------------------------------------------------------------- Testimonials */
-// Representative, un-attributed quotes rotated across the marketing pages.
-
-export const testimonials: string[] = [
-  "We demonstrated this to our city manager and county judge in the same week. Both said it was the most impressive grants platform they'd ever seen.",
-  "The compliance checking alone—catching requirements we'd miss in a 50-page NOFO—paid for itself before we even submitted the application.",
-  "What used to be 6 people working on grants full-time is now doable for 2. That's not just efficiency—that's a capability multiplier.",
-  "For a nonprofit with 3 staff members and no grants department, this is the difference between applying for 2 grants a year and 10.",
 ];
 
 /* ------------------------------------------------------------------ Landing */
@@ -164,27 +150,15 @@ export const testimonials: string[] = [
 export const landing = {
   hero: {
     eyebrow: "For city, county & nonprofit grant teams",
-    counter: {
-      target: 1_000_000_000,
-      suffix: "+",
-      label: "in federal and foundation grants is open right now.",
-    },
-    headline: "Most of it goes unclaimed.",
+    headline: "Find, win and manage grants in one place.",
     subheading:
-      "Finding it, qualifying for it, and managing it is more than a small team can run across five tools. GrantComply brings the whole lifecycle into one place — from the first opportunity to an audit-ready closeout.",
+      "Finding grants, qualifying for them, and managing them is more than a small team can run across five tools. GrantComply brings discovery, applications, and post-award tracking into one workspace, from the first opportunity to closeout.",
     ctas: [
       { label: "Start free — we'll set you up", href: CTA_SIGNUP.href },
       { label: "Schedule a demo", href: CTA_DEMO.href },
     ] as CTA[],
     note: "Start free · No credit card · Guided setup for your organization.",
   },
-  // Signature element: the trust band as a financial-statement / audit readout.
-  stats: [
-    { figure: "2", label: "people can run your whole grants operation" },
-    { figure: "10×", label: "more applications out the door" },
-    { figure: "audit-ready", label: "documentation on every grant", check: true },
-  ] as Stat[],
-  statsCaption: "Outcomes from live city and nonprofit deployments.",
   problem: {
     label: "The reality",
     title: "You know this cycle better than anyone.",
@@ -223,22 +197,22 @@ export const landing = {
         audience: "Cities & Counties",
         who: "Finance directors · Grant managers",
         pain: "You're the one who answers for whatever slips. ARPA closeout is a maze, findings keep you up at night, and deadlines hide across five portals.",
-        relief: "One place for every grant and every deadline — nothing slips, nothing's missed. ARPA closeout, procurement compliance, and audit readiness handled, tracked against 2 CFR Part 200 as you go.",
-        cta: { label: "Get audit-ready", href: "/government" },
+        relief: "One place for your grants and their deadlines. Procurement guidance shows which 2 CFR Part 200 threshold applies, expenditures are tied to their vendor and document reference, and ARPA/SLFRF closeout has its own checklist.",
+        cta: { label: "See the government workspace", href: "/government" },
       },
       {
         icon: "nonprofit",
         audience: "Nonprofits",
         who: "Executive directors · Development leads",
         pain: "You are the grants department. Between everything else, you chase two or three grants a year — and watch the rest of the funding go to someone with a bigger team.",
-        relief: "Discover funders, draft proposals, manage relationships — pursue more with less. A one-person shop gets ten applications out the door instead of two.",
+        relief: "Discover funders, draft proposals, and track relationships in one place, so a small team can pursue more with less.",
         cta: { label: "See what you'd qualify for", href: "/nonprofit" },
       },
     ] as Persona[],
     coming: {
       label: "Coming next",
-      title: "Every sector that needs grants, served.",
-      body: "There's real federal money for fire, police, hospitals, and more — but match requirements, period-of-performance rules, and endless reporting mean a lot of it goes unclaimed. We're onboarding early-access partners now.",
+      title: "Other sectors we plan to serve.",
+      body: "There's real federal money for fire, police, hospitals, and more — but match requirements, period-of-performance rules, and endless reporting make it hard for small teams to pursue. Join the early-access list and tell us what you need.",
       verticals: [
         "Fire & EMS",
         "Police",
@@ -256,38 +230,24 @@ export const landing = {
     items: [
       {
         kicker: "Discover",
-        title: "See everything you actually qualify for.",
-        body: "One feed pulls federal, state, and foundation opportunities and matches them to your jurisdiction, mission, and priorities — so the funding you'd qualify for doesn't slip by unseen.",
+        title: "See the funding that fits.",
+        body: "Federal opportunities nationwide, plus Texas state programs and, for nonprofits, Texas private foundations, matched to your jurisdiction or mission so the funding that fits doesn't slip by unseen.",
       },
       {
         kicker: "Apply",
-        title: "Know every requirement before you start.",
-        body: "GrantComply reads the NOFO, surfaces compliance requirements and eligibility risks upfront, and drafts alongside your team. No surprises at the deadline.",
+        title: "Know the requirements before you start.",
+        body: "GrantComply reads the NOFO, surfaces compliance requirements and eligibility risks upfront, and drafts alongside your team.",
       },
       {
-        kicker: "Stay audit-ready",
-        title: "Closeout that's done before it's due.",
-        body: "Procurement, drawdowns, expenditures, and deadlines tracked in one workspace — with documentation an auditor can follow. Audit-ready is the default, not a scramble.",
+        kicker: "Manage",
+        title: "Keep the award's records together.",
+        body: "Procurement, expenditures, documents, and deadlines tracked in one workspace, so the records behind each award are in one place when reporting and closeout come around.",
       },
     ] as Step[],
   },
   socialProof: {
-    reach: "Built to serve every city, county, and nonprofit in America.",
+    reach: "Built for city, county, and nonprofit grant teams.",
     sub: "The grant lifecycle doesn't change from one organization to the next. Neither does the weight of getting it wrong.",
-    quotes: [
-      {
-        quote:
-          "I've sat through enough audits to know what a clean one is worth. This is the first grants platform that makes funding audit-ready by default — not a fire drill every closeout.",
-        name: "County Judge",
-        role: "Central Texas",
-      },
-      {
-        quote:
-          "For a nonprofit with three staff and no grants department, this is the difference between applying for two grants a year and ten.",
-        name: "Executive Director",
-        role: "Regional Community Nonprofit",
-      },
-    ] as Testimonial[],
   },
   founder: {
     label: "The foundation it's built on",
@@ -296,19 +256,18 @@ export const landing = {
     photo: "/jonathan-headshot.jpeg",
     quote:
       "I built GrantComply because I watched capable teams lose funding they had already earned — not for lack of effort, but because the work was scattered across tools that were never meant to talk to each other. Cities and nonprofits do extraordinary things with grant money. They deserve software that respects how hard, and how high-stakes, that work really is.",
-    stats: [
-      { figure: "$100M+", label: "in federal grants managed" },
-      { figure: "25+", label: "municipalities served" },
-      { figure: "$30M", label: "in funding preserved" },
-    ] as Stat[],
+    // Founder-approved wording (2026-12-14); the $100M figure awaits the
+    // founder's final confirmation before release. No other founder numbers.
+    credential:
+      "Before founding GrantComply, Jonathan Stuart led teams administering more than $100 million in public funding programs for local governments.",
     ctas: [
       { label: "Read the full story", href: "/about" },
       CTA_DEMO,
     ] as CTA[],
   },
   finalCta: {
-    title: "Walk into your next audit already ready.",
-    sub: "See GrantComply running on your own grants in a 30-minute walkthrough — or start free and have your organization set up by this afternoon.",
+    title: "See it with your own grants.",
+    sub: "Book a 30-minute walkthrough with the founder, or start a free 30-day trial. No credit card required.",
     ctas: [
       { label: "Start free", href: CTA_SIGNUP.href },
       { label: "Schedule a demo", href: CTA_DEMO.href },
@@ -325,7 +284,7 @@ export const landing = {
         done: false,
       },
       {
-        heading: "2027 & Beyond",
+        heading: "Later",
         items: ["Education", "Small Business"],
         done: false,
       },
@@ -343,7 +302,7 @@ export const government = {
     headline: "City grants done right.",
     subheading:
       "Cities pursue funding from federal, state, and local sources—with email alerts, spreadsheets, and legal back-and-forth scattered across departments. No single source of truth. No compliance automation. Award management takes months.",
-    body: "GrantComply unifies discovery → application tracking → post-award workspaces → compliance → funding intelligence. One workspace. All opportunities.",
+    body: "GrantComply unifies discovery → application tracking → post-award workspaces → compliance → funding intelligence. Federal opportunities nationwide and Texas state programs today, in one workspace.",
     ctas: [CTA_SIGNUP, CTA_DEMO] as CTA[],
   },
   problem: {
@@ -369,7 +328,7 @@ export const government = {
   steps: [
     {
       kicker: "Discover",
-      title: "See everything that fits.",
+      title: "See what fits.",
       body: "Unified view of available opportunities across federal and state sources. Intelligent assessment tells you what fits your jurisdiction and priorities. You focus on what matters.",
     },
     {
@@ -379,8 +338,8 @@ export const government = {
     },
     {
       kicker: "Manage",
-      title: "Audit-ready from day one.",
-      body: "Post-award workspace tracks procurement, expenditures, compliance milestones, and closeout readiness. Real-time visibility. Audit-ready documentation. One place for all of it.",
+      title: "Each award in its own workspace.",
+      body: "Post-award workspace tracks procurement, expenditures, compliance milestones, and closeout readiness. Each expenditure carries its vendor, date, and document reference, so the records behind your totals are in one place.",
     },
   ] as Step[],
   capabilities: [
@@ -394,11 +353,11 @@ export const government = {
     },
     {
       label: "Post-Award Management",
-      body: "Procurement, drawdowns, expenditure tracking",
+      body: "Procurement, expenditure tracking, loan drawdowns",
     },
     {
       label: "Compliance",
-      body: "Deadline tracking, requirement verification, audit readiness",
+      body: "Deadline tracking, requirement verification, closeout checklists",
     },
     {
       label: "Funding Analysis",
@@ -432,14 +391,14 @@ export const government = {
       plan: "Trial",
       price: "Free",
       cadence: "30 days",
-      description: "Full access to evaluate GrantComply for your jurisdiction.",
+      description: "Evaluate GrantComply for your jurisdiction with Starter limits: up to 3 active grants and 3 team members.",
       cta: { label: "Start Trial", href: "https://app.grantcomply.app/signup" },
     },
     {
       plan: "Starter",
       price: "$4,800",
       cadence: "/year",
-      description: "For small cities (<100K population). Basic discovery + tracker.",
+      description: "For smaller teams. Discovery, application tracker, and up to 3 active grants and 3 team members.",
       cta: { label: "Get Started", href: "https://app.grantcomply.app/signup" },
     },
     {
@@ -455,13 +414,10 @@ export const government = {
       plan: "Enterprise",
       price: "Custom",
       description:
-        "For large jurisdictions. Advanced integrations, dedicated support.",
+        "For large jurisdictions. Custom scope and support — contact us to discuss.",
       cta: ctaContactForPlan("Government Enterprise"),
     },
   ] as PricingTier[],
-  socialProof: {
-    quote: testimonials[1],
-  },
   cta: {
     headline:
       "See how government teams discover and manage funding at scale.",
@@ -475,8 +431,8 @@ export const nonprofit = {
   hero: {
     headline: "Grants without the grants team.",
     subheading:
-      "Nonprofits have limited staff, multiple funding sources, and a mission to focus on. They need discovery, eligibility assessment, proposal drafting, and funder relationship management—without hiring a $80K consultant.",
-    body: "GrantComply unifies discovery (federal opportunities + private foundations) → proposal pipeline (kanban, checklists, staged workflow) → AI-assisted drafting (LOIs, narratives, logic models, budgets) → funder relationship tracking (pipeline, interactions, outcomes). One platform. All funders.",
+      "Nonprofits have limited staff, multiple funding sources, and a mission to focus on. They need discovery, eligibility assessment, proposal drafting, and funder relationship management—without needing a dedicated grants consultant.",
+    body: "GrantComply unifies discovery (federal opportunities + private foundations) → proposal pipeline (kanban, checklists, staged workflow) → AI-assisted drafting (LOIs, narratives, logic models, budgets) → funder relationship tracking (pipeline, interactions, outcomes). Federal opportunities nationwide, plus Texas private foundations today.",
     ctas: [CTA_SIGNUP, CTA_DEMO] as CTA[],
   },
   problem: {
@@ -503,21 +459,21 @@ export const nonprofit = {
     {
       kicker: "Discover",
       title: "Federal and private, in one view.",
-      body: "Central view of funding opportunities—federal and private. Intelligent matching shows which align with your mission, capacity, and priorities. No guessing.",
+      body: "Central view of funding opportunities: federal opportunities nationwide and Texas private foundations from their IRS 990-PF filings. Matching shows which align with your mission, capacity, and priorities.",
     },
     {
       kicker: "Assess",
       title: "Fit and capability, side by side.",
-      body: "Two-part evaluation: Does this fit our mission and work? Can we actually apply as-is, or would we need to strengthen something first? Clear yes/no/maybe on both. Gap analysis shows the path forward.",
+      body: "For federal opportunities, a two-part evaluation (private funders get a fit rating): Does this fit our mission and work? Can we actually apply as-is, or would we need to strengthen something first? Clear yes/no/maybe on both. Gap analysis shows the path forward.",
     },
     {
       kicker: "Draft",
-      title: "Days, not weeks.",
-      body: "AI assistance generates LOIs, program narratives, logic models, and budget narratives grounded in real funding requirements and your organization profile. Your team refines and submits in days, not weeks.",
+      title: "A first draft to start from.",
+      body: "AI drafts a first LOI, program narrative, logic model, and budget narrative from the funder's requirements and your organization profile. Your team edits it and submits it to the funder.",
     },
     {
       kicker: "Track",
-      title: "Every relationship, every outcome.",
+      title: "Relationships and outcomes, tracked.",
       body: "Proposal pipeline visibility (what you're pursuing, where it is, what's won). Funder relationship tracking (who you've approached, what worked, next steps). Outcomes reporting (what funded, what's underway, what to follow up on).",
     },
   ] as Step[],
@@ -557,7 +513,7 @@ export const nonprofit = {
   ],
   roadmapCallout: {
     badge: "Expanding Funder Visibility",
-    body: "Funder matching is grounded in documented giving from IRS 990-PF filings — more than 8,000 Texas private foundations today. National coverage is next on the roadmap.",
+    body: "Funder matching is grounded in documented giving from IRS 990-PF filings — more than 8,000 Texas private foundations today.",
   },
   screenshots: [
     {
@@ -570,7 +526,7 @@ export const nonprofit = {
     },
     {
       src: "/screenshots/nonprofit-workspace.png",
-      alt: "Proposal workspace with requirements, AI drafts, and collaboration",
+      alt: "Proposal workspace with requirements and AI drafts",
     },
     {
       src: "/screenshots/nonprofit-crm.png",
@@ -612,9 +568,6 @@ export const nonprofit = {
       cta: { label: "Get Premium", href: "https://app.grantcomply.app/signup" },
     },
   ] as PricingTier[],
-  socialProof: {
-    quote: testimonials[3],
-  },
   cta: {
     headline: "Funding is your organization's most accessible revenue source.",
     ctas: [CTA_SIGNUP, CTA_DEMO] as CTA[],
@@ -628,7 +581,7 @@ export const healthcare = {
     headline: "Hospital funding at scale.",
     subheading:
       "Health systems manage funding from multiple federal, state, foundation, and local sources simultaneously. No single platform integrates discovery, application, and compliance for complex health organizations.",
-    body: "Why it matters: Healthcare is one of the largest funding-consuming sectors. Health systems spend millions annually on grant administration—and still miss opportunities or face compliance surprises. The difference: Same discovery → apply → comply → manage engine, tailored for healthcare organizations.",
+    body: "GrantComply for healthcare is planned, not built. The idea: the same discover → apply → manage engine we run for cities and nonprofits, adapted to how health systems are funded.",
     ctas: [CTA_CONTACT, CTA_DEMO] as CTA[],
   },
   opportunity: {
@@ -643,16 +596,14 @@ export const healthcare = {
     problem:
       "Each funding stream has different eligibility rules, compliance requirements, and reporting schedules. Health systems manage this with email, spreadsheets, and fragmented systems. Opportunities get missed. Compliance gaps emerge. Administrative overhead is massive—diverting resources from patient care.",
     approach:
-      "One platform for all of it. Discovery tuned to healthcare priorities and restrictions. Eligibility assessment aware of healthcare-specific compliance rules. Post-award workspace tracks multi-year grants, clinical milestones, compliance deadlines, and outcome reporting. Your teams focus on patients; the platform handles the funding.",
+      "What we plan to build: discovery tuned to healthcare priorities and restrictions, eligibility reads aware of healthcare-specific rules, and post-award tracking for multi-year grants, milestones, deadlines, and outcome reporting. None of this is available yet; join the early-access list to shape it.",
   },
   access: {
-    live: "In development",
-    cohort: "Early access cohort of 10 health systems",
+    live: "Planned",
+    cohort: "Early access list open",
     benefits: [
       "Shape the product with your real-world feedback",
-      "Access at steep discount during development",
-      "Launch with competitive advantage",
-      "Dedicated onboarding and support",
+      "Hear first when it is ready to use",
     ],
   },
   cta: {
@@ -669,11 +620,11 @@ export const education = {
     headline: "University funding, unified.",
     subheading:
       "Universities pursue funding across research, infrastructure, workforce, and community programs—often with fragmented departmental coordination. Compliance rules vary by source. Collaboration is scattered.",
-    body: "Coming Q1 2027. Early access for 15 universities.",
+    body: "Planned. Early access list open.",
     ctas: [CTA_CONTACT] as CTA[],
   },
-  cohort: "Early access for 15 universities",
-  live: "Q1 2027",
+  cohort: "Early access list open",
+  live: "Planned",
 };
 
 export const publicSafety = {
@@ -681,10 +632,10 @@ export const publicSafety = {
     headline: "Equipment and operations funded right.",
     subheading:
       "Fire departments, police departments, and public safety agencies pursue federal, state, and local funding for equipment, training, and operations. Coordination is scattered. Readiness is reactive.",
-    body: "Early access is open now: fire and police grant discovery is live for GrantComply government customers. Dedicated department onboarding is coming soon. Early access for 25 public safety agencies.",
+    body: "Early access is open now: fire and police grant discovery is live for GrantComply government customers. Dedicated department onboarding is planned.",
     ctas: [CTA_CONTACT] as CTA[],
   },
-  cohort: "Early access for 25 public safety agencies",
+  cohort: "Early access list open",
   live: "Early access now",
 };
 
@@ -692,12 +643,12 @@ export const smallBusiness = {
   hero: {
     headline: "Growth funding made simple.",
     subheading:
-      "Small business owners need federal, state, and local funding to grow. Most don't know what they qualify for. GrantComply changes that.",
-    body: "Coming Q1 2027. Early access for 50 small businesses.",
+      "Small business owners need federal, state, and local funding to grow. Most don't know what they qualify for. We plan to help with that.",
+    body: "Planned. Early access list open.",
     ctas: [CTA_CONTACT] as CTA[],
   },
-  cohort: "Early access for 50 small businesses",
-  live: "Q1 2027",
+  cohort: "Early access list open",
+  live: "Planned",
 };
 
 /* ---------------------------------------------------------------- Pricing */
@@ -713,10 +664,9 @@ export type PricingSegment = {
 export const pricing = {
   heading: "Transparent Pricing",
   sub: "Start with a free 30-day trial. No credit card required.",
-  // Consulting-cost anchor: frame the price against what they pay consultants today.
   anchor: {
-    heading: "Pricing that pays for itself",
-    sub: "Cities hire $50K–$200K consultants for a single ARPA closeout. Nonprofit grant consultants run $80K+ a year. GrantComply covers the entire lifecycle for a fraction of one engagement.",
+    heading: "One subscription for the whole lifecycle",
+    sub: "GrantComply covers the grant lifecycle, from discovery to closeout, in one platform, so your team can do more of the work in-house.",
   },
   segments: [
     {
@@ -735,7 +685,7 @@ export const pricing = {
     },
   ] as PricingSegment[],
   coming: ["Healthcare", "Public Safety", "Education", "Small Business"],
-  comingNote: "Coming soon, as Enterprise + custom pricing.",
+  comingNote: "Planned. No pricing yet.",
 };
 
 /* --------------------------------------------------------- Footer / nav */
@@ -756,7 +706,7 @@ export const nav = {
 
 export const footer = {
   tagline:
-    "One platform for the grant lifecycle—discovery to closeout—across every kind of organization.",
+    "One platform for the grant lifecycle, discovery to closeout, for cities, counties, and nonprofits.",
   columns: [
     {
       heading: "Verticals",

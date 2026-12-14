@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Hero } from "@/components/hero";
-import { StatLedger } from "@/components/stat-ledger";
 import { ProblemGrid } from "@/components/problem-grid";
 import { BuiltFor } from "@/components/built-for";
 import { HowItWorks } from "@/components/how-it-works";
@@ -16,8 +15,6 @@ export const metadata: Metadata = buildMetadata(pageMeta.home);
 export default function HomePage() {
   const {
     hero,
-    stats,
-    statsCaption,
     problem,
     personas,
     steps,
@@ -30,15 +27,12 @@ export default function HomePage() {
     <>
       <Hero
         eyebrow={hero.eyebrow}
-        counter={hero.counter}
         headline={hero.headline}
         subheading={hero.subheading}
         ctas={hero.ctas}
         note={hero.note}
         screenshotSrc="/screenshots/government-discovery.png"
       />
-
-      <StatLedger stats={stats} caption={statsCaption} />
 
       <ProblemGrid
         label={problem.label}
@@ -66,7 +60,6 @@ export default function HomePage() {
         <SocialProof
           reach={socialProof.reach}
           sub={socialProof.sub}
-          quotes={socialProof.quotes}
         />
       </Section>
 
@@ -76,7 +69,7 @@ export default function HomePage() {
         role={founder.role}
         photo={founder.photo}
         quote={founder.quote}
-        stats={founder.stats}
+        credential={founder.credential}
         ctas={founder.ctas}
       />
 

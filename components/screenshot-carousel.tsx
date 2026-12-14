@@ -113,6 +113,9 @@ export function ScreenshotCarousel({
           ))}
         </div>
       )}
+      <p className="mt-3 text-center font-mono text-xs tracking-tight text-faint">
+        Screenshots from a GrantComply test workspace with sample data.
+      </p>
     </div>
   );
 }

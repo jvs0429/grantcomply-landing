@@ -12,7 +12,7 @@ export default function HealthcarePage() {
   return (
     <>
       <Hero
-        eyebrow="Healthcare · Coming soon"
+        eyebrow="Healthcare · Planned"
         headline={healthcare.hero.headline}
         subheading={healthcare.hero.subheading}
         body={healthcare.hero.body}
@@ -59,7 +59,7 @@ export default function HealthcarePage() {
       </Section>
 
       <Section>
-        <SectionHeading label="Timeline & Access" title="Early access cohort" />
+        <SectionHeading label="Timeline & Access" title="Early access" />
         <div className="mx-auto max-w-3xl">
           <div className="mb-8 flex flex-wrap justify-center gap-4">
             <div className="rounded-[4px] border border-line bg-bg px-6 py-4 text-center">
@@ -72,7 +72,7 @@ export default function HealthcarePage() {
             </div>
             <div className="rounded-[4px] border border-line bg-bg px-6 py-4 text-center">
               <p className="text-xs uppercase tracking-wider text-faint">
-                Cohort
+                Early access
               </p>
               <p className="mt-1 text-lg font-semibold text-fg">
                 {healthcare.access.cohort}
@@ -102,7 +102,7 @@ export default function HealthcarePage() {
         <ContactSalesForm
           orgType="Healthcare"
           heading="Request Early Access"
-          sub="Join the cohort of 10 health systems shaping GrantComply for healthcare."
+          sub="Join the early-access list to help shape GrantComply for healthcare."
         />
       </Section>
 

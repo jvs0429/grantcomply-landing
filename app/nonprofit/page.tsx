@@ -6,7 +6,6 @@ import { StepsSection } from "@/components/steps-section";
 import { CapabilitiesChecklist } from "@/components/capabilities-checklist";
 import { ScreenshotCarousel } from "@/components/screenshot-carousel";
 import { PricingTable } from "@/components/pricing-table";
-import { SocialProof } from "@/components/social-proof";
 import { CtaSection } from "@/components/cta-section";
 import { ContactSalesForm } from "@/components/contact-sales-form";
 import { buildMetadata, pageMeta } from "@/lib/metadata";
@@ -41,7 +40,7 @@ export default function NonprofitPage() {
       <Section alt>
         <SectionHeading
           label="Capabilities"
-          title="A full grants team, built in"
+          title="What the platform covers"
         />
         <CapabilitiesChecklist items={nonprofit.capabilities} />
       </Section>
@@ -70,10 +69,6 @@ export default function NonprofitPage() {
       </Section>
 
       <Section alt>
-        <SocialProof quote={nonprofit.socialProof.quote} />
-      </Section>
-
-      <Section>
         <ContactSalesForm
           orgType="Nonprofit"
           heading="Talk to sales"

@@ -1,8 +1,8 @@
 import type { Step } from "@/lib/content";
 
 /**
- * Homepage how-it-works. A genuine sequence — Discover → Apply → Stay
- * audit-ready — so numbered markers carry real meaning. Mono numerals tie
+ * Homepage how-it-works. A genuine sequence — Discover → Apply → Manage —
+ * so numbered markers carry real meaning. Mono numerals tie
  * back to the audit-ledger signature.
  */
 export function HowItWorks({
