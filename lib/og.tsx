@@ -226,39 +226,7 @@ export async function ogImage(): Promise<ImageResponse> {
                 color: "rgba(255,255,255,0.7)",
               }}
             >
-              Discover, qualify for, and manage every grant in one platform.
-            </div>
-            <div
-              style={{
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "flex-end",
-              }}
-            >
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "baseline",
-                  color: EMERALD,
-                }}
-              >
-                <span style={{ fontFamily: "FrauncesBold", fontSize: 32 }}>
-                  $100M
-                </span>
-                <span style={{ fontFamily: "PlexBold", fontSize: 26 }}>+</span>
-              </div>
-              <div
-                style={{
-                  display: "flex",
-                  marginTop: 4,
-                  fontFamily: "PlexMed",
-                  fontSize: 13,
-                  color: "rgba(255,255,255,0.5)",
-                  letterSpacing: "0.05em",
-                }}
-              >
-                MANAGED
-              </div>
+              Find, apply for, and manage grants in one platform.
             </div>
           </div>
         </div>

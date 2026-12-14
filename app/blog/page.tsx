@@ -25,8 +25,8 @@ export default function BlogPage() {
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-muted">
             We&apos;re writing about grant strategy, compliance, and what
-            we&apos;re learning building one platform across every kind of
-            organization. Check back shortly.
+            we&apos;re learning building GrantComply for cities, counties, and
+            nonprofits. Check back shortly.
           </p>
         </div>
       </Section>

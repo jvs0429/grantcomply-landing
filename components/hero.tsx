@@ -1,10 +1,8 @@
 import { ButtonLink } from "./primitives";
-import { FundingCounter } from "./funding-counter";
 import type { CTA } from "@/lib/content";
 
 export function Hero({
   eyebrow,
-  counter,
   headline,
   subheading,
   body,
@@ -13,7 +11,6 @@ export function Hero({
   screenshotSrc,
 }: {
   eyebrow?: string;
-  counter?: { target?: number; suffix?: string; label: string };
   headline: string;
   subheading?: string;
   body?: string;
@@ -31,20 +28,6 @@ export function Hero({
       <div className="container-site relative pt-20 pb-16 md:pt-28 md:pb-24">
         <div className="mx-auto max-w-3xl text-center">
           {eyebrow && <p className="eyebrow mb-7 text-accent">{eyebrow}</p>}
-
-          {counter && (
-            <div className="mb-7">
-              <p className="font-mono font-medium leading-[0.95] tracking-[-0.03em] text-ink text-[clamp(1.9rem,8vw,5.5rem)]">
-                <FundingCounter
-                  target={counter.target}
-                  suffix={counter.suffix}
-                />
-              </p>
-              <p className="mx-auto mt-4 max-w-md text-lg leading-relaxed text-muted">
-                {counter.label}
-              </p>
-            </div>
-          )}
 
           <h1 className="mx-auto max-w-2xl text-balance font-serif text-[26px] font-medium leading-[1.1] tracking-[-0.4px] text-ink sm:text-3xl md:text-[34px]">
             {headline}
@@ -99,6 +82,9 @@ export function Hero({
                 alt="The GrantComply workspace — discovery, applications, and compliance in one place"
                 className="block w-full"
               />
+              <figcaption className="border-t border-line bg-surface px-4 py-2 text-center font-mono text-[11px] text-faint">
+                Product screenshot from a test workspace with sample data.
+              </figcaption>
             </figure>
           </div>
         )}

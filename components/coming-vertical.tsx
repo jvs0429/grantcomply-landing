@@ -30,7 +30,7 @@ export function ComingVertical({
       <Section alt>
         <div className="mx-auto flex max-w-2xl flex-wrap justify-center gap-4">
           <div className="rounded-[4px] border border-line bg-bg px-6 py-4 text-center">
-            <p className="text-xs uppercase tracking-wider text-faint">Live</p>
+            <p className="text-xs uppercase tracking-wider text-faint">Status</p>
             <p className="mt-1 text-lg font-semibold text-fg">{live}</p>
           </div>
           <div className="rounded-[4px] border border-line bg-bg px-6 py-4 text-center">
@@ -47,7 +47,7 @@ export function ComingVertical({
       </Section>
 
       <Section>
-        <SectionHeading label="The Roadmap" title="One engine, every vertical" />
+        <SectionHeading label="The Roadmap" title="One engine, more sectors planned" />
         <RoadmapSection />
       </Section>
 

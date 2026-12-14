@@ -7,12 +7,11 @@ export const metadata: Metadata = buildMetadata(pageMeta.about);
 const headline = "I managed the chaos. Now I'm solving it.";
 
 const bio = [
-  "For over a decade, I've led enterprise programs and portfolios across regulated, federally funded, and high-stakes environments. My most recent work was managing $100M+ in federal infrastructure portfolios across 25+ Texas municipalities, coordinating procurement, engineering, finance, and executive teams under federal compliance frameworks.",
+  "Before founding GrantComply, Jonathan Stuart led teams administering more than $100 million in public funding programs for local governments.",
   "Here's what I saw: no city or nonprofit had a single system for the full grant cycle. Discovery was scattered across Grants.gov, state portals, and email alerts. Eligibility was assessed by email, weeks into the application process. Compliance risks came too late. Post-award work was fragmented. Procurement tracked here, drawdowns there, expenditures in a spreadsheet. Closeout readiness was always a last-minute scramble.",
-  "The result: cities spent six people-years managing grants. Compliance exposure went undetected until an audit. Nonprofits with three staff members could only pursue two or three grants a year.",
-  "I preserved $30M in ARPA funding by identifying a classification exposure that would have killed that funding entirely. I built master schedules that aligned procurement cycles with federal deadlines. But I realized something: the real lever wasn't better consulting. It was the platform itself.",
-  "That's why I built GrantComply. The grant management system I wish existed when I was managing those portfolios. A single workspace for discovery through closeout. One source of truth for eligibility, compliance, and post-award tracking. Enough structure to keep a city audit-ready from day one. Enough simplicity that two people can manage what used to take six.",
-  "Every feature is built from lived experience. Every workflow reflects a real compliance risk I caught or a real bottleneck I solved.",
+  "I built master schedules that aligned procurement cycles with federal deadlines. But I realized something: the real lever wasn't better consulting. It was the platform itself.",
+  "That's why I built GrantComply. The grant management system I wish existed when I was doing that work. A single workspace for discovery through closeout. One source of truth for eligibility, compliance, and post-award tracking. Enough structure to keep a city's grant records organized from award to closeout. Enough simplicity that a small team can run it.",
+  "The features are shaped by that experience: the compliance risks I caught and the bottlenecks I worked through.",
   "I'm committed to giving cities, counties, and nonprofits a platform built by someone who's managed the chaos. Not a vendor guessing at it.",
 ];
 

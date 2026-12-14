@@ -8,7 +8,7 @@ export const metadata: Metadata = buildMetadata(pageMeta["small-business"]);
 export default function SmallBusinessPage() {
   return (
     <ComingVertical
-      eyebrow="Small Business · Coming Q1 2027"
+      eyebrow="Small Business · Planned"
       orgType="Small Business"
       hero={smallBusiness.hero}
       cohort={smallBusiness.cohort}

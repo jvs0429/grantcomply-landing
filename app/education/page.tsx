@@ -8,7 +8,7 @@ export const metadata: Metadata = buildMetadata(pageMeta.education);
 export default function EducationPage() {
   return (
     <ComingVertical
-      eyebrow="Education · Coming Q1 2027"
+      eyebrow="Education · Planned"
       orgType="Education"
       hero={education.hero}
       cohort={education.cohort}
