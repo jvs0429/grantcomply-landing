@@ -1,11 +1,22 @@
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 
-// Where leads are delivered. Override with env vars in production if needed.
-const TO = process.env.CONTACT_TO || "jonathanvstuart@gmail.com";
-// `onboarding@resend.dev` works out of the box (test mode delivers to the
-// Resend account owner). Set RESEND_FROM to a verified domain for production.
-const FROM = process.env.RESEND_FROM || "GrantComply Leads <onboarding@resend.dev>";
+// Where leads are delivered and who sends them. Both must be set explicitly
+// to an approved, company-controlled mailbox and a verified sender. There is
+// deliberately no fallback: a missing value fails the request instead of
+// sending the inquiry somewhere unapproved or reporting false success.
+const REQUIRED_ENV = ["RESEND_API_KEY", "CONTACT_TO", "RESEND_FROM"] as const;
+
+const NOT_SENT = "Your message was not sent. Please try again later.";
+
+/** Error name/status only; never the inquiry or the provider's message text. */
+function describeError(err: unknown): string {
+  if (err && typeof err === "object") {
+    const { name, statusCode } = err as { name?: unknown; statusCode?: unknown };
+    return `name=${String(name ?? "unknown")} status=${String(statusCode ?? "n/a")}`;
+  }
+  return `type=${typeof err}`;
+}
 
 function esc(value: string): string {
   return value
@@ -38,13 +49,10 @@ export async function POST(request: Request) {
     );
   }
 
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("[contact-sales] RESEND_API_KEY is not set");
-    return NextResponse.json(
-      { error: "Email service is not configured yet. Please email us directly." },
-      { status: 500 },
-    );
+  const missing = REQUIRED_ENV.filter((name) => !process.env[name]?.trim());
+  if (missing.length > 0) {
+    console.error(`[contact-sales] not configured; missing ${missing.join(", ")}`);
+    return NextResponse.json({ error: NOT_SENT }, { status: 503 });
   }
 
   const subject = `New lead: ${fullName} from ${organization || "—"} (${orgType || "—"})`;
@@ -84,30 +92,24 @@ export async function POST(request: Request) {
     </div>`;
 
   try {
-    const resend = new Resend(apiKey);
-    const { error } = await resend.emails.send({
-      from: FROM,
-      to: TO,
+    const resend = new Resend(process.env.RESEND_API_KEY);
+    const { data, error } = await resend.emails.send({
+      from: process.env.RESEND_FROM!,
+      to: process.env.CONTACT_TO!,
       replyTo: email,
       subject,
       text,
       html,
     });
 
-    if (error) {
-      console.error("[contact-sales] Resend error:", error);
-      return NextResponse.json(
-        { error: "Could not send your message. Please try again." },
-        { status: 502 },
-      );
+    if (error || !data?.id) {
+      console.error(`[contact-sales] send rejected; ${describeError(error)}`);
+      return NextResponse.json({ error: NOT_SENT }, { status: 502 });
     }
 
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("[contact-sales] send failed:", err);
-    return NextResponse.json(
-      { error: "Could not send your message. Please try again." },
-      { status: 500 },
-    );
+    console.error(`[contact-sales] send failed; ${describeError(err)}`);
+    return NextResponse.json({ error: NOT_SENT }, { status: 502 });
   }
 }

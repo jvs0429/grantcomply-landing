@@ -16,6 +16,8 @@ export const ORG_TYPES = [
 
 type State = "idle" | "submitting" | "success" | "error";
 
+const NOT_SENT = "Your message was not sent. Please try again later.";
+
 const inputClass =
   "rounded-[4px] border border-line bg-bg px-4 py-3 text-fg outline-none transition-colors duration-200 placeholder:text-faint focus:border-accent";
 
@@ -65,9 +67,13 @@ function ContactSalesFormInner({
           sourcePage: pathname,
         }),
       });
-      if (!res.ok) {
-        const data = (await res.json().catch(() => ({}))) as { error?: string };
-        throw new Error(data.error || "Request failed");
+      const data = (await res.json().catch(() => ({}))) as {
+        ok?: boolean;
+        error?: string;
+      };
+      // Only an explicit { ok: true } counts as sent; anything else is an error.
+      if (!res.ok || data.ok !== true) {
+        throw new Error(data.error || NOT_SENT);
       }
       setState("success");
       // Hand the qualified lead straight to scheduling.
@@ -75,9 +81,8 @@ function ContactSalesFormInner({
         window.location.href = CALENDLY_URL;
       }, 1500);
     } catch (err) {
-      setErrorMsg(
-        err instanceof Error ? err.message : "Something went wrong. Please try again.",
-      );
+      // Network failures surface as TypeError with browser-specific text.
+      setErrorMsg(err instanceof Error && !(err instanceof TypeError) ? err.message : NOT_SENT);
       setState("error");
     }
   }
@@ -198,7 +203,12 @@ function ContactSalesFormInner({
           </button>
 
           {state === "error" && (
-            <p className="text-center text-sm text-red-400">{errorMsg}</p>
+            <p role="alert" className="text-center text-sm text-red-400">
+              {errorMsg}{" "}
+              <a href={CALENDLY_URL} className="underline">
+                Or book a call
+              </a>
+            </p>
           )}
         </form>
       )}
