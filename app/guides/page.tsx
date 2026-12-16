@@ -45,7 +45,7 @@ export default function GuidesPage() {
       <Hero
         eyebrow="Guides"
         headline={guidesIndex.headline}
-        subheading="Fillable PDFs for closing out ARPA funds and keeping federal grant records. View a guide here, or download it."
+        subheading={guidesIndex.intro}
         ctas={[]}
       />
 

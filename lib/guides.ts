@@ -11,11 +11,8 @@ export type Guide = {
   linkLabel: string;
   format: string;
   audience: string;
-  // TODO: Replace with the approved card summary.
   summary: string;
-  // TODO: Replace with the approved detail description.
   description: string;
-  // TODO: Replace with the approved Open Graph description.
   metaDescription: string;
   pdfPath: string;
   pdfFilename: string;
@@ -33,15 +30,12 @@ export const guides: Guide[] = [
     linkLabel: "Open recipient guide",
     format: "Fillable PDF · 12 pages",
     audience: "Cities and counties",
-    // TODO: Replace with the approved card summary.
     summary:
-      "A practical checklist for city and county finance teams closing out the American Rescue Plan Act (ARPA) State and Local Fiscal Recovery Funds (SLFRF) program. It includes the December 31, 2026 spending deadline and April 30, 2027 reporting steps, plus notes on common mistakes, property, records retention, and a project tracker.",
-    // TODO: Replace with the approved detail description.
+      "Your city or county is a recipient of State and Local Fiscal Recovery Funds (SLFRF). Use the project tracker to see what still needs attention.",
     description:
-      "A practical checklist for city and county finance teams closing out the American Rescue Plan Act (ARPA) State and Local Fiscal Recovery Funds (SLFRF) program. It includes the December 31, 2026 spending deadline and April 30, 2027 reporting steps, plus notes on common mistakes, property, records retention, and a project tracker.",
-    // TODO: Replace with the approved Open Graph description.
+      "Use the closeout checklist to assign owners and due dates for each project. The fillable tracker on page 10 gives your team a place to record unspent balances and where to find supporting documents.",
     metaDescription:
-      "A checklist for city and county finance teams closing out the ARPA SLFRF program, with notes on common mistakes, property, records, and a project tracker.",
+      "Assign closeout tasks, review property records and track unspent balances by project with a fillable guide for city and county finance teams.",
     pdfPath: "/guides/grantcomply-arpa-closeout-guide.pdf",
     pdfFilename: "grantcomply-arpa-closeout-guide.pdf",
     coverPath: "/guides/covers/arpa-closeout.png",
@@ -56,15 +50,12 @@ export const guides: Guide[] = [
     linkLabel: "Open nonprofit kit",
     format: "Fillable PDF · 12 pages",
     audience: "Nonprofits",
-    // TODO: Replace with the approved card summary.
     summary:
-      "A post-award kit for small and mid-sized nonprofits that receive a federal award directly or through a state, local government, or another nonprofit. Ten tasks explain what to keep on file, with five fillable templates and a calendar for routine reviews and award deadlines.",
-    // TODO: Replace with the approved detail description.
+      "Your nonprofit manages a federal award or subaward. Use the templates to organize records throughout the grant.",
     description:
-      "A post-award kit for small and mid-sized nonprofits that receive a federal award directly or through a state, local government, or another nonprofit. Ten tasks explain what to keep on file, with five fillable templates and a calendar for routine reviews and award deadlines.",
-    // TODO: Replace with the approved Open Graph description.
+      "Work through ten tasks after your nonprofit receives a federal award or subaward. Use five fillable templates to document decisions and reconcile payments, then add your reporting dates to the compliance calendar.",
     metaDescription:
-      "A post-award kit for small and mid-sized nonprofits. Ten tasks explain what to keep on file, with five fillable templates and a calendar for routine reviews.",
+      "Get ten post-award tasks, five fillable templates and a compliance calendar for your nonprofit\u2019s federal awards and subawards.",
     pdfPath: "/guides/grantcomply-nonprofit-federal-grant-kit.pdf",
     pdfFilename: "grantcomply-nonprofit-federal-grant-kit.pdf",
     coverPath: "/guides/covers/nonprofit-federal-grant-kit.png",
@@ -79,15 +70,12 @@ export const guides: Guide[] = [
     linkLabel: "Open subrecipient guide",
     format: "Fillable PDF · 10 pages",
     audience: "Subrecipients",
-    // TODO: Replace with the approved card summary.
     summary:
-      "A practical guide for nonprofits, smaller governments, utilities, housing authorities, and other organizations that received SLFRF funds from a city, county, or state under a subaward. It includes key dates, a closeout checklist, and a short appendix for contractors and primes paid under procurement contracts.",
-    // TODO: Replace with the approved detail description.
+      "You received an SLFRF subaward from a city, county or state. Contractors can go straight to the appendix on page 8.",
     description:
-      "A practical guide for nonprofits, smaller governments, utilities, housing authorities, and other organizations that received SLFRF funds from a city, county, or state under a subaward. It includes key dates, a closeout checklist, and a short appendix for contractors and primes paid under procurement contracts.",
-    // TODO: Replace with the approved Open Graph description.
+      "Use the checklist to track deadlines and prepare the records your city, county or state may request under your SLFRF subaward. Working under a procurement contract? Start with the contractor appendix on page 8.",
     metaDescription:
-      "A practical guide for organizations that received SLFRF funds under a subaward, with a closeout checklist and a short appendix for contractors.",
+      "Check what to return to the government that issued your subaward. Contractors have a separate appendix covering delivery, invoices and payment.",
     pdfPath: "/guides/grantcomply-arpa-subrecipient-closeout.pdf",
     pdfFilename: "grantcomply-arpa-subrecipient-closeout.pdf",
     coverPath: "/guides/covers/arpa-subrecipient-closeout.png",
@@ -106,6 +94,8 @@ export const guidesIndex = {
   headline: "Free guides for grant teams",
   htmlTitle: "Free guides for grant teams | GrantComply",
   ogTitle: "Free ARPA closeout guides and nonprofit grant kit",
+  intro:
+    "Choose a guide based on how you received your funding and what you need to do next. Each PDF is fillable and free to download. No email or account required.",
   description:
     "Find the right fillable PDF for city and county closeout, ARPA subawards or nonprofit federal grants. No email required.",
   ogImage: "/guides/og/guides.png",
