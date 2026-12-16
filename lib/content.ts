@@ -718,6 +718,7 @@ export const footer = {
         { label: "About", href: "/about" },
         { label: "Pricing", href: "/pricing" },
         { label: "Blog", href: "/blog" },
+        { label: "Free guides", href: "/guides" },
       ],
     },
     {
