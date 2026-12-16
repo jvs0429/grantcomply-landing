@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { guidePaths } from "@/lib/guides";
 import { SITE_URL } from "@/lib/metadata";
 
 const routes = [
@@ -12,6 +13,7 @@ const routes = [
   "/pricing",
   "/about",
   "/blog",
+  ...guidePaths,
   "/privacy",
   "/security",
   "/terms",
