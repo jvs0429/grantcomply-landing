@@ -1,10 +1,45 @@
 import Link from "next/link";
-import { CtaSection } from "@/components/cta-section";
 import type { Guide } from "@/lib/guides";
-import { guideDisclaimer, guideTrial } from "@/lib/guides";
+import {
+  guideDisclaimer,
+  guideFieldNote,
+  guideTrial,
+} from "@/lib/guides";
 
-const downloadClass =
+const buttonClass =
   "btn-base bg-accent text-white border border-transparent shadow-[var(--shadow-card)] hover:bg-accent-hover";
+
+const textLinkClass =
+  "inline-flex items-center py-2 text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-hover";
+
+export function GuideTrial() {
+  return (
+    <section className="bg-bg">
+      <div className="container-site py-20 md:py-28">
+        <div className="relative mx-auto max-w-4xl overflow-hidden rounded-3xl border border-accent/15 bg-accent-soft px-8 py-16 text-center md:px-14 md:py-20">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-accent"
+          />
+          <h2 className="mx-auto max-w-2xl font-serif text-3xl font-medium leading-tight tracking-[-0.4px] text-ink md:text-[40px]">
+            {guideTrial.headline}
+          </h2>
+          <div className="mt-9 flex justify-center">
+            <a
+              href={guideTrial.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClass}
+            >
+              {guideTrial.label}
+              <span className="sr-only"> (opens in new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export function GuidePage({ guide }: { guide: Guide }) {
   return (
@@ -18,7 +53,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           <p className="mb-8">
             <Link
               href="/guides"
-              className="text-sm text-muted transition-colors duration-200 hover:text-ink"
+              className="inline-flex items-center py-2 text-sm text-muted transition-colors duration-200 hover:text-ink"
             >
               All free guides
             </Link>
@@ -36,30 +71,30 @@ export function GuidePage({ guide }: { guide: Guide }) {
                 {guide.description}
               </p>
               <p className="mt-3 font-mono text-xs tracking-tight text-faint">
-                {guide.pages}-page PDF
+                {guide.format}
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a
                   href={guide.pdfPath}
                   download={guide.pdfFilename}
-                  className={downloadClass}
+                  className={buttonClass}
                 >
-                  Download PDF
+                  Download fillable PDF
                 </a>
                 <a
                   href={guide.pdfPath}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-hover"
+                  className={textLinkClass}
                 >
-                  View in browser
+                  View PDF in browser
+                  <span className="sr-only"> (opens in new tab)</span>
                 </a>
               </div>
 
               <p className="mt-4 max-w-xl text-sm leading-relaxed text-faint">
-                Form fields work best after you download the PDF and open it
-                in a PDF reader.
+                {guideFieldNote}
               </p>
 
               <p className="mt-6 max-w-xl rounded-[6px] border border-line bg-surface px-4 py-3 text-sm leading-relaxed text-muted">
@@ -81,11 +116,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
         </div>
       </article>
 
-      <CtaSection
-        headline={guideTrial.headline}
-        sub={guideTrial.sub}
-        ctas={guideTrial.ctas}
-      />
+      <GuideTrial />
     </>
   );
 }

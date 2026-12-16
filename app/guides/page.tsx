@@ -1,33 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CtaSection } from "@/components/cta-section";
+import { GuideTrial } from "@/components/guide-page";
 import { Hero } from "@/components/hero";
 import { Section } from "@/components/primitives";
-import { guides, guidesIndex, guideTrial } from "@/lib/guides";
-import { buildMetadata, SITE_URL } from "@/lib/metadata";
+import {
+  guideDisclaimer,
+  guides,
+  guidesIndex,
+} from "@/lib/guides";
+import { SITE_NAME, SITE_URL } from "@/lib/metadata";
 
-const guidesIndexMeta = buildMetadata(guidesIndex);
-const siteCard = `${SITE_URL}/opengraph-image`;
+const indexUrl = `${SITE_URL}/guides`;
+const indexImage = {
+  url: `${SITE_URL}${guidesIndex.ogImage}`,
+  width: 1200,
+  height: 627,
+  alt: guidesIndex.ogAlt,
+  type: "image/png",
+};
 
 export const metadata: Metadata = {
-  ...guidesIndexMeta,
-  // buildMetadata sets openGraph, which replaces the inherited file image.
-  // Point the index card at the same generated image the homepage uses.
+  title: guidesIndex.htmlTitle,
+  description: guidesIndex.description,
+  alternates: { canonical: indexUrl },
   openGraph: {
-    ...guidesIndexMeta.openGraph,
-    images: [
-      {
-        url: siteCard,
-        width: 1200,
-        height: 630,
-        alt: "GrantComply — Grants, without the dread.",
-        type: "image/png",
-      },
-    ],
+    title: guidesIndex.ogTitle,
+    description: guidesIndex.description,
+    url: indexUrl,
+    siteName: SITE_NAME,
+    type: "website",
+    images: [indexImage],
   },
   twitter: {
-    ...guidesIndexMeta.twitter,
-    images: [`${SITE_URL}/twitter-image`],
+    card: "summary_large_image",
+    title: guidesIndex.ogTitle,
+    description: guidesIndex.description,
+    images: [indexImage],
   },
 };
 
@@ -36,7 +44,7 @@ export default function GuidesPage() {
     <>
       <Hero
         eyebrow="Guides"
-        headline="Free guides."
+        headline={guidesIndex.headline}
         subheading="Fillable PDFs for closing out ARPA funds and keeping federal grant records. View a guide here, or download it."
         ctas={[]}
       />
@@ -66,39 +74,30 @@ export default function GuidesPage() {
                   </h2>
                 </div>
               </Link>
-              <p className="flex-1 px-6 pb-6 pt-3 text-[15px] leading-relaxed text-muted">
-                {guide.description}
+              <p className="px-6 pt-3 font-mono text-xs tracking-tight text-faint">
+                {guide.format}
               </p>
-              <div className="flex items-center justify-between gap-4 border-t border-line px-6 py-4">
+              <p className="flex-1 px-6 pb-4 pt-3 text-[15px] leading-relaxed text-muted">
+                {guide.summary}
+              </p>
+              <div className="border-t border-line px-6 py-2">
                 <Link
                   href={`/guides/${guide.slug}`}
-                  className="text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-hover"
+                  className="inline-flex items-center py-2 text-sm font-medium text-accent transition-colors duration-200 hover:text-accent-hover"
                 >
-                  View guide
+                  {guide.linkLabel}
                 </Link>
-                <a
-                  href={guide.pdfPath}
-                  download={guide.pdfFilename}
-                  className="text-sm font-medium text-muted transition-colors duration-200 hover:text-ink"
-                >
-                  Download PDF
-                </a>
               </div>
             </article>
           ))}
         </div>
 
         <p className="mx-auto mt-10 max-w-2xl text-center text-sm leading-relaxed text-muted">
-          These guides are educational information. They are not legal or
-          audit advice, and they do not guarantee compliance.
+          {guideDisclaimer}
         </p>
       </Section>
 
-      <CtaSection
-        headline={guideTrial.headline}
-        sub={guideTrial.sub}
-        ctas={guideTrial.ctas}
-      />
+      <GuideTrial />
     </>
   );
 }
