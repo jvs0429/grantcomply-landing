@@ -66,7 +66,7 @@ export const guides: Guide[] = [
   {
     slug: "arpa-subrecipient-closeout",
     title: "ARPA/SLFRF closeout guide for subrecipients",
-    ogTitle: "ARPA/SLFRF closeout guide for subrecipients",
+    ogTitle: "ARPA/SLFRF subrecipient closeout and contractor appendix",
     linkLabel: "Open subrecipient guide",
     format: "Fillable PDF · 10 pages",
     audience: "Subrecipients",
