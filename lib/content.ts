@@ -412,7 +412,8 @@ export const government = {
     },
     {
       plan: "Enterprise",
-      price: "Custom",
+      price: "Custom pricing",
+      cadence: "Contact sales",
       description:
         "For large jurisdictions. Custom scope and support — contact us to discuss.",
       cta: ctaContactForPlan("Government Enterprise"),

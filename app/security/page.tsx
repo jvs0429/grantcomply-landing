@@ -23,7 +23,7 @@ const pillars = [
   {
     icon: "✅",
     title: "Verified access",
-    body: "A government workspace claim from an official government email is approved automatically only when no one else has joined that jurisdiction; other government claims are reviewed by our team. Nonprofit organizations sign up self-serve.",
+    body: "A government workspace claim from an official government email is approved automatically only when no one else has joined that jurisdiction. Government accounts that cannot be approved automatically require manual approval. Nonprofit organizations sign up self-serve.",
   },
 ];
 
@@ -31,7 +31,7 @@ const isolationPoints = [
   "Database access rules are designed so that Organization A cannot read Organization B's grants, projects or documents",
   "Tenant data is stored in shared database tables; each row is tagged to its organization, and database policies are designed so that a signed-in user's queries return only their own organization's rows",
   "Isolation is enforced by the database itself, not only by application logic",
-  "We run ongoing security reviews and fix findings as they are identified. No system is free of risk, so tell us right away if you see anything that looks wrong",
+  "We use automated security checks and conduct ongoing reviews to identify and address potential security issues. No system is free of risk, so tell us right away if you see anything that looks wrong",
 ];
 
 export default function SecurityPage() {

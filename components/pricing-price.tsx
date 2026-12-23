@@ -66,7 +66,7 @@ function PriceRow({
   priceClassName: string;
 }) {
   return (
-    <div className="flex items-baseline gap-1.5">
+    <div className="flex flex-wrap items-baseline gap-1.5">
       <span className={`text-3xl font-semibold tracking-[-1px] ${priceClassName}`}>
         {price}
       </span>
